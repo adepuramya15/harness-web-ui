@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Harness Projects</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 2rem;
+            color: #2c3e50;
+        }
+
+        h1 {
+            color: #34495e;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 1rem;
+        }
+
+        .project-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-width: 700px;
+        }
+
+        .project-item {
+            background-color: #ffffff;
+            margin-bottom: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-info {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .pipeline-link {
+            text-decoration: none;
+            background-color: #3498db;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .pipeline-link:hover {
+            background-color: #2c80b4;
+        }
+
+        .no-projects {
+            font-size: 1rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Harness Projects</h1>
+
+    {% if error %}
+        <p class="error">Error: {{ error }}</p>
+    {% endif %}
+
+    {% if projects %}
+        <ul class="project-list">
+            {% for project in projects %}
+                <li class="project-item">
+                    <span class="project-info">{{ project.name }} ({{ project.identifier }})</span>
+                    <a class="pipeline-link" href="/projects/{{ project.identifier }}/pipelines">View Pipelines</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="no-projects">No projects found.</p>
+    {% endif %}
+</body>
+</html>
